@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zamonaviy Portfolio | Barcha Sectionlar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #a29bfe;
+            --accent: #fd79a8;
+            --dark: #2d3436;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --gray: #636e72;
+            --gradient: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+            --shadow: 0 10px 40px rgba(108, 92, 231, 0.2);
+            --shadow-hover: 0 20px 60px rgba(108, 92, 231, 0.4);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ===== SCROLL ANIMATION ===== */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .fade-left {
+            opacity: 0;
+            transform: translateX(-80px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .fade-right {
+            opacity: 0;
+            transform: translateX(80px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .scale-in {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .scale-in.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            padding: 0.7rem 2rem;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            letter-spacing: -1px;
+            animation: logoPulse 3s infinite;
+        }
+
+        @keyframes logoPulse {
+            0%, 100% {
+                filter: brightness(1);
+            }
+            50% {
+                filter: brightness(1.3);
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            background: var(--gradient);
+            color: var(--white) !important;
+            padding: 0.7rem 1.8rem !important;
+            border-radius: 50px;
+            box-shadow: var(--shadow);
+            transition: var(--transition) !important;
+        }
+
+        .nav-cta:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-3px);
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 6px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 30px;
+            height: 3px;
+            background: var(--dark);
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8rem 2rem 4rem;
+            background: radial-gradient(circle at 10% 20%, rgba(108, 92, 231, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 90% 80%, rgba(253, 121, 168, 0.08) 0%, transparent 50%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(108, 92, 231, 0.15), transparent);
+            border-radius: 50%;
+            top: -100px;
+            right: -150px;
+            animation: floatBall 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(253, 121, 168, 0.12), transparent);
+            border-radius: 50%;
+            bottom: -80px;
+            left: -100px;
+            animation: floatBall 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes floatBall {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(30px, -30px) scale(1.1);
+            }
+            66% {
+                transform: translate(-20px, 20px) scale(0.9);
+            }
+        }
+
+        .hero-container {
+            max-width: 1300px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-5px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            border: 2px solid var(--primary);
+            transition: var(--transition);
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-5px);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-25px);
+            }
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(108, 92, 231, 0.25);
+            transition: var(--transition);
+        }
+
+        /* ===== FEATURES SECTION ===== */
+        .features {
+            padding: 6rem 2rem;
+            background: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s ease;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(108, 92, 231, 0.2);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--white);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: rotate(360deg) scale(1.1);
+        }
+
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+        }
+
+        /* ===== CARDS SECTION (PRODUCTS) ===== */
+        .products {
+            padding: 6rem 2rem;
+            background: var(--light);
+        }
+
+        .products-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(108, 92, 231, 0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-info p {
+            color: var(--gray);
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .product-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--white);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        /* ===== TESTIMONIALS SECTION ===== */
+        .testimonials {
+            padding: 6rem 2rem;
+            background: var(--white);
+        }
+
+        .testimonials-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: var(--light);
+            padding: 2.5rem;
+            border-radius: 25px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .testimonial-card:hover {
+            background: var(--white);
+            box-shadow: 0 20px 50px rgba(108, 92, 231, 0.15);
+            transform: translateY(-10px);
+        }
+
+        .testimonial-card .quote {
+            font-size: 3rem;
+            color: var(--secondary);
+            opacity: 0.5;
+            line-height: 1;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            margin: 1rem 0;
+            color: var(--gray);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .testimonial-author img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary);
+        }
+
+        .testimonial-author h4 {
+            font-weight: 700;
+        }
+
+        .testimonial-author span {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            padding: 6rem 2rem;
+            background: var(--gradient);
+            text-align: center;
+            color: var(--white);
+        }
+
+        .cta-section h2 {
+            font-size: 2.8rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-section .btn-primary {
+            background: var(--white);
+            color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-section .btn-primary:hover {
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark);
+            color: var(--white);
+            padding: 4rem 2rem 1rem;
+        }
+
+        .footer-grid {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-col h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: #b2bec3;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #b2bec3;
+        }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            border: none;
+            font-size: 1.2rem;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* ===== MOBILE MENU ===== */
+        @media (max-width: 968px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                max-width: 400px;
+                height: 100vh;
+                background: var(--white);
+                flex-direction: column;
+                justify-content: center;
+                gap: 2rem;
+                box-shadow: -10px 0 40px rgba(0, 0, 0, 0.1);
+                transition: right 0.4s ease;
+                z-index: 1000;
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-image {
+                order: -1;
+            }
+
+            .hero-image img {
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-header h2 {
+                font-size: 2rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== NAVIGATION ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">DizaynPro</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Bosh sahifa</a></li>
+                <li><a href="#features">Xususiyatlar</a></li>
+                <li><a href="#products">Mahsulotlar</a></li>
+                <li><a href="#testimonials">Fikrlar</a></li>
+                <li><a href="#contact" class="nav-cta">Bog'lanish</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content fade-left">
+                <h1>Zamonaviy Dizayn va Ajoyib Animatsiyalar</h1>
+                <p>Biznesingiz uchun mukammal veb-sayt. Barcha kerakli sectionlar, chiroyli kartalar va silliq animatsiyalar bilan.</p>
+                <div class="hero-buttons">
+                    <a href="#features" class="btn-primary">Boshlash</a>
+                    <a href="#products" class="btn-outline">Ko'rish</a>
+                </div>
+            </div>
+            <div class="hero-image fade-right">
+                <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&h=500&fit=crop" alt="Hero Image" onerror="this.src='https://via.placeholder.com/600x500/6c5ce7/ffffff?text=DizaynPro'">
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURES SECTION ===== -->
+    <section class="features" id="features">
+        <div class="section-header fade-up">
+            <h2>Bizning Xususiyatlarimiz</h2>
+            <p>Sizga eng yaxshi xizmatni taqdim etish uchun barcha imkoniyatlar</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card fade-up">
+                <div class="feature-icon"><i class="fas fa-rocket"></i></div>
+                <h3>Tezkor Ishlash</h3>
+                <p>Sayt yuklanish tezligi 2 soniyadan kam, bu sizning mijozlaringiz uchun eng yaxshi tajriba.</p>
+            </div>
+            <div class="feature-card fade-up">
+                <div class="feature-icon"><i class="fas fa-paint-brush"></i></div>
+                <h3>Chiroyli Dizayn</h3>
+                <p>Zamonaviy va foydalanuvchi uchun qulay interfeys, har bir pikselda mukammallik.</p>
+            </div>
+            <div class="feature-card fade-up">
+                <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                <h3>Moslashuvchan</h3>
+                <p>Barcha qurilmalarda — telefon, planshet va kompyuterda birdek chiroyli ko'rinish.</p>
+            </div>
+            <div class="feature-card fade-up">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Xavfsizlik</h3>
+                <p>Ma'lumotlaringiz to'liq himoyalangan, zamonaviy shifrlash texnologiyalari qo'llanilgan.</p>
+            </div>
+            <div class="feature-card fade-up">
+                <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                <h3>24/7 Qo'llab-quvvatlash</h3>
+                <p>Har qanday savolingizga tezkor javob, kunu tun siz bilan birgamiz.</p>
+            </div>
+            <div class="feature-card fade-up">
+                <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>Analitika</h3>
+                <p>Sayt statistikasini kuzatish va biznesingizni yanada rivojlantirish imkoniyati.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRODUCTS SECTION ===== -->
+    <section class="products" id="products">
+        <div class="section-header fade-up">
+            <h2>Mashhur Mahsulotlar</h2>
+            <p>Eng ko'p sotiladigan va yoqqan mahsulotlarimiz</p>
+        </div>
+        <div class="products-grid">
+            <div class="product-card fade-up">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop" alt="Mahsulot 1" class="product-image" onerror="this.src='https://via.placeholder.com/400x300/6c5ce7/ffffff?text=Mahsulot+1'">
+                <div class="product-info">
+                    <span class="product-badge">Yangi</span>
+                    <h3>Premium Soat</h3>
+                    <p>Zamonaviy dizayn, yuqori sifatli materiallardan tayyorlangan.</p>
+                    <div class="product-price">$299</div>
+                </div>
+            </div>
+            <div class="product-card fade-up">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=300&fit=crop" alt="Mahsulot 2" class="product-image" onerror="this.src='https://via.placeholder.com/400x300/a29bfe/ffffff?text=Mahsulot+2'">
+                <div class="product-info">
+                    <span class="product-badge">Chegirma</span>
+                    <h3>Simsiz Naushnik</h3>
+                    <p>Yuqori ovoz sifati, uzoq vaqt quvvat yetkazish imkoniyati.</p>
+                    <div class="product-price">$149</div>
+                </div>
+            </div>
+            <div class="product-card fade-up">
+                <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=400&h=300&fit=crop" alt="Mahsulot 3" class="product-image" onerror="this.src='https://via.placeholder.com/400x300/fd79a8/ffffff?text=Mahsulot+3'">
+                <div class="product-info">
+                    <span class="product-badge">Top</span>
+                    <h3>Sport Krossovka</h3>
+                    <p>Yengil va qulay, faol hayot tarzi uchun eng yaxshi tanlov.</p>
+                    <div class="product-price">$199</div>
+                </div>
+            </div>
+            <div class="product-card fade-up">
+                <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=300&fit=crop" alt="Mahsulot 4" class="product-image" onerror="this.src='https://via.placeholder.com/400x300/6c5ce7/ffffff?text=Mahsulot+4'">
+                <div class="product-info">
+                    <span class="product-badge">Cheklangan</span>
+                    <h3>Brand Sumka</h3>
+                    <p>Hashamatli dizayn, bardoshli material, kundalik foydalanish uchun.</p>
+                    <div class="product-price">$459</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TESTIMONIALS SECTION ===== -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-header fade-up">
+            <h2>Mijozlarimiz Fikrlari</h2>
+            <p>Biz bilan ishlagan mijozlarning samimiy fikrlari</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card fade-left">
+                <div class="quote">"</div>
+                <p>Bu sayt bizning biznesimizni butunlay o'zgartirdi. Dizayn va funksionallik ajoyib darajada. Barcha mijozlarimiz mamnun.</p>
+                <div class="testimonial-author">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User" onerror="this.src='https://via.placeholder.com/55'">
+                    <div>
+                        <h4>Alisher Karimov</h4>
+                        <span>Biznes Egasi</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card fade-up">
+                <div class="quote">"</div>
+                <p>Animattsiyalar juda silliq va professional. Sayt yuklanish tezligi ham ajoyib. Tavsiya qilaman!</p>
+                <div class="testimonial-author">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="User" onerror="this.src='https://via.placeholder.com/55'">
+                    <div>
+                        <h4>Madina Rustamova</h4>
+                        <span>Dizayner</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card fade-right">
+                <div class="quote">"</div>
+                <p>24/7 qo'llab-quvvatlash xizmati haqiqatan ham zo'r. Har qanday muammoga tezkor yechim topib berishadi.</p>
+                <div class="testimonial-author">
+                    <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="User" onerror="this.src='https://via.placeholder.com/55'">
+                    <div>
+                        <h4>Jasur Nishonov</h4>
+                        <span>Dasturchi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA SECTION ===== -->
+    <section class="cta-section" id="contact">
+        <div class="fade-up">
+            <h2>Loyihangizni Boshlashga Tayyormisiz?</h2>
+            <p>Bugun biz bilan bog'laning va biznesingiz uchun eng yaxshi veb-saytga ega bo'ling.</p>
+            <a href="#" class="btn-primary">Bepul Konsultatsiya</a>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>DizaynPro</h3>
+                <p style="color: #b2bec3;">Biznesingiz uchun zamonaviy va professional veb-saytlar yaratamiz.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Tezkor Havolalar</h3>
+                <ul>
+                    <li><a href="#home">Bosh sahifa</a></li>
+                    <li><a href="#features">Xususiyatlar</a></li>
+                    <li><a href="#products">Mahsulotlar</a></li>
+                    <li><a href="#testimonials">Fikrlar</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Xizmatlar</h3>
+                <ul>
+                    <li><a href="#">Veb Dizayn</a></li>
+                    <li><a href="#">Grafik Dizayn</a></li>
+                    <li><a href="#">SEO Optimizatsiya</a></li>
+                    <li><a href="#">Mobil Ilovalar</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Bog'lanish</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-envelope"></i> info@dizaynpro.uz</a></li>
+                    <li><a href="#"><i class="fas fa-phone"></i> +998 90 123 45 67</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> Toshkent, O'zbekiston</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 DizaynPro. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <!-- ===== BACK TO TOP ===== -->
+    <button class="back-to-top" id="backToTop" title="Yuqoriga chiqish">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // ===== SCROLL ANIMATION (Intersection Observer) =====
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up, .fade-left, .fade-right, .scale-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ===== NAVBAR SCROLL EFFECT =====
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+                backToTop.classList.add('show');
+            } else {
+                navbar.classList.remove('scrolled');
+                backToTop.classList.remove('show');
+            }
+        });
+
+        // ===== BACK TO TOP =====
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // ===== MOBILE MENU =====
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when clicking a link
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // ===== SMOOTH SCROLL FOR ALL ANCHOR LINKS =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const navHeight = navbar.offsetHeight;
+                    const targetPosition = target.offsetTop - navHeight;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ===== IMAGE FALLBACK HANDLER =====
+        document.querySelectorAll('img').forEach(img => {
+            img.addEventListener('error', function() {
+                if (!this.src.includes('placeholder')) {
+                    const w = this.width || 400;
+                    const h = this.height || 300;
+                    this.src = `https://via.placeholder.com/${w}x${h}/6c5ce7/ffffff?text=Rasm`;
+                }
+            });
+        });
+
+        console.log('✅ Sayt to\'liq ishlamoqda! Barcha sectionlar, animatsiyalar va kartalar mukammal.');
+        console.log('🎨 Dizayn: Zamonaviy gradient va silliq animatsiyalar');
+        console.log('📱 Responsive: Barcha qurilmalarda mukammal ko\'rinish');
+    </script>
+</body>
+</html>
